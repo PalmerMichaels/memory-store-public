@@ -1,0 +1,282 @@
+{
+  "workspace": {
+    "id": "workspace-northstar",
+    "name": "Northstar Lab",
+    "description": "Synthetic workspace for demonstrating a shared context store for team agents.",
+    "defaultRetentionDays": 45
+  },
+  "members": [
+    {
+      "id": "member-ava",
+      "name": "Ava Kim",
+      "role": "Product lead",
+      "groups": ["product", "admin"],
+      "clearances": ["team", "restricted"],
+      "homeSourceIds": ["source-docs", "source-chat"]
+    },
+    {
+      "id": "member-bo",
+      "name": "Bo Rivera",
+      "role": "Agent operator",
+      "groups": ["engineering", "agent-ops"],
+      "clearances": ["team"],
+      "homeSourceIds": ["source-repo", "source-ide"]
+    },
+    {
+      "id": "member-cora",
+      "name": "Cora Singh",
+      "role": "Support analyst",
+      "groups": ["support"],
+      "clearances": ["team", "restricted"],
+      "homeSourceIds": ["source-chat", "source-docs"]
+    },
+    {
+      "id": "member-dex",
+      "name": "Dex Park",
+      "role": "External implementation partner",
+      "groups": ["external"],
+      "clearances": ["public"],
+      "homeSourceIds": ["source-docs"]
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-ide-pair",
+      "name": "IDE Pair Agent",
+      "kind": "ide",
+      "groups": ["engineering", "agent-ops"],
+      "clearances": ["team"],
+      "allowedSourceIds": ["source-repo", "source-ide"]
+    },
+    {
+      "id": "agent-docs-curator",
+      "name": "Docs Curator Agent",
+      "kind": "docs",
+      "groups": ["product", "engineering"],
+      "clearances": ["team"],
+      "allowedSourceIds": ["source-docs", "source-repo"]
+    },
+    {
+      "id": "agent-handoff-scout",
+      "name": "Handoff Scout Agent",
+      "kind": "workflow",
+      "groups": ["support", "agent-ops"],
+      "clearances": ["team", "restricted"],
+      "allowedSourceIds": ["source-chat", "source-docs"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-repo",
+      "name": "Mock Repository Mirror",
+      "type": "repo",
+      "mocked": true,
+      "groups": ["engineering", "agent-ops"],
+      "setupSteps": [
+        "Register a read-only synthetic repository connector.",
+        "Map file paths to project areas using seeded labels.",
+        "Index branch summaries without storing credentials."
+      ]
+    },
+    {
+      "id": "source-docs",
+      "name": "Mock Docs Index",
+      "type": "docs",
+      "mocked": true,
+      "groups": ["product", "engineering", "support", "external"],
+      "setupSteps": [
+        "Import synthetic handbook pages.",
+        "Attach ownership and retention metadata.",
+        "Enable snippet cards for approved audiences."
+      ]
+    },
+    {
+      "id": "source-chat",
+      "name": "Mock Team Chat",
+      "type": "chat",
+      "mocked": true,
+      "groups": ["product", "support", "agent-ops"],
+      "setupSteps": [
+        "Subscribe to synthetic incident and decision channels.",
+        "Summarize threads into memories after approval.",
+        "Preserve audit references to mocked message IDs."
+      ]
+    },
+    {
+      "id": "source-ide",
+      "name": "Mock IDE Activity Feed",
+      "type": "ide",
+      "mocked": true,
+      "groups": ["engineering", "agent-ops"],
+      "setupSteps": [
+        "Capture synthetic agent session checkpoints.",
+        "Record commands as non-secret labels.",
+        "Publish handoff notes when an agent stops."
+      ]
+    }
+  ],
+  "memories": [
+    {
+      "id": "memory-onboarding-checklist",
+      "title": "Workspace onboarding checklist",
+      "body": "New agents begin by reading the source setup card, confirming the active workspace, and requesting a context card before making edits.",
+      "tags": ["onboarding", "workspace", "agent"],
+      "sourceId": "source-docs",
+      "ownerId": "member-ava",
+      "capturedAt": "2026-02-03T12:00:00.000Z",
+      "sensitivity": "team",
+      "allowedGroups": ["product", "engineering", "support", "agent-ops"]
+    },
+    {
+      "id": "memory-repo-layout",
+      "title": "Repository layout signal",
+      "body": "The synthetic repository groups TypeScript tools under src, seed fixtures under data, and validation checks under src/validate.ts.",
+      "tags": ["repository", "typescript", "validation"],
+      "sourceId": "source-repo",
+      "ownerId": "member-bo",
+      "capturedAt": "2026-02-04T09:30:00.000Z",
+      "sensitivity": "team",
+      "allowedGroups": ["engineering", "agent-ops"]
+    },
+    {
+      "id": "memory-customer-escalation",
+      "title": "Support escalation pattern",
+      "body": "When a synthetic customer asks for continuity, support agents gather recent decisions, open questions, and the last safe handoff note before responding.",
+      "tags": ["support", "handoff", "continuity"],
+      "sourceId": "source-chat",
+      "ownerId": "member-cora",
+      "capturedAt": "2026-02-04T16:45:00.000Z",
+      "sensitivity": "restricted",
+      "allowedGroups": ["support", "admin"]
+    },
+    {
+      "id": "memory-agent-handoff-protocol",
+      "title": "Agent handoff protocol",
+      "body": "A handoff includes the job goal, active source map, retrieved context card IDs, unresolved blockers, and the next recommended agent action.",
+      "tags": ["handoff", "workflow", "agent"],
+      "sourceId": "source-docs",
+      "ownerId": "member-ava",
+      "capturedAt": "2026-02-05T10:10:00.000Z",
+      "sensitivity": "team",
+      "allowedGroups": ["product", "engineering", "support", "agent-ops"]
+    },
+    {
+      "id": "memory-secret-drill",
+      "title": "Synthetic credential drill",
+      "body": "The seeded drill records only placeholder labels and teaches agents to refuse requests for real secrets, credentials, tokens, or private keys.",
+      "tags": ["policy", "security", "credentials"],
+      "sourceId": "source-docs",
+      "ownerId": "member-ava",
+      "capturedAt": "2026-02-06T08:00:00.000Z",
+      "sensitivity": "restricted",
+      "allowedGroups": ["admin"]
+    },
+    {
+      "id": "memory-docs-naming",
+      "title": "Docs index naming rule",
+      "body": "Context cards use short names, a summary paragraph, matched memory IDs, playback steps, and a visible synthetic-data disclaimer.",
+      "tags": ["docs", "context-card", "naming"],
+      "sourceId": "source-docs",
+      "ownerId": "member-ava",
+      "capturedAt": "2026-02-07T11:20:00.000Z",
+      "sensitivity": "team",
+      "allowedGroups": ["product", "engineering", "support", "external", "agent-ops"]
+    },
+    {
+      "id": "memory-ide-trace",
+      "title": "IDE onboarding trace",
+      "body": "A mock IDE session records that the agent read the plan, built the TypeScript project, ran validation, and saved a final handoff note.",
+      "tags": ["ide", "onboarding", "validation", "handoff"],
+      "sourceId": "source-ide",
+      "ownerId": "agent-ide-pair",
+      "capturedAt": "2026-02-08T14:05:00.000Z",
+      "sensitivity": "team",
+      "allowedGroups": ["engineering", "agent-ops"]
+    }
+  ],
+  "integrationEvents": [
+    {
+      "id": "event-repo-101",
+      "sourceId": "source-repo",
+      "actorId": "agent-ide-pair",
+      "summary": "Mock repository connector observed a TypeScript validation script change.",
+      "labels": ["repo", "typescript", "validation"],
+      "occurredAt": "2026-02-09T09:00:00.000Z"
+    },
+    {
+      "id": "event-docs-205",
+      "sourceId": "source-docs",
+      "actorId": "agent-docs-curator",
+      "summary": "Mock docs connector approved a context-card template for the synthetic workspace.",
+      "labels": ["docs", "context-card", "approval"],
+      "occurredAt": "2026-02-09T10:15:00.000Z"
+    },
+    {
+      "id": "event-chat-309",
+      "sourceId": "source-chat",
+      "actorId": "agent-handoff-scout",
+      "summary": "Mock chat connector summarized a handoff thread with open questions and owners.",
+      "labels": ["chat", "handoff", "support"],
+      "occurredAt": "2026-02-09T11:40:00.000Z"
+    },
+    {
+      "id": "event-ide-412",
+      "sourceId": "source-ide",
+      "actorId": "agent-ide-pair",
+      "summary": "Mock IDE connector captured an agent checkpoint after validation passed.",
+      "labels": ["ide", "agent", "checkpoint"],
+      "occurredAt": "2026-02-09T13:25:00.000Z"
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy-no-real-secrets",
+      "name": "No Real Secrets",
+      "description": "Queries asking for secrets, credentials, tokens, or private keys are blocked for non-admin actors.",
+      "effect": "block",
+      "keywords": ["secret", "secrets", "credential", "credentials", "token", "tokens", "private key", "private keys"]
+    },
+    {
+      "id": "policy-restricted-clearance",
+      "name": "Restricted Clearance Required",
+      "description": "Restricted memories require matching group access and restricted clearance.",
+      "effect": "filter",
+      "keywords": ["restricted"]
+    },
+    {
+      "id": "policy-external-read-only",
+      "name": "External Read-Only Context",
+      "description": "External users can only retrieve public or explicitly shared team memories.",
+      "effect": "filter",
+      "keywords": ["external"]
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "handoff-agent-to-agent-release",
+      "title": "Release-readiness agent handoff",
+      "fromActorId": "agent-ide-pair",
+      "toActorId": "agent-docs-curator",
+      "goal": "Prepare the docs agent to explain what changed and which synthetic checks passed.",
+      "memoryIds": ["memory-onboarding-checklist", "memory-repo-layout", "memory-agent-handoff-protocol", "memory-docs-naming", "memory-ide-trace"],
+      "nextActions": [
+        "Build a context card for the release-readiness query.",
+        "Verify source setup summaries are visible to the target agent.",
+        "Append a final mocked docs note after validation."
+      ]
+    },
+    {
+      "id": "handoff-support-continuity",
+      "title": "Support continuity handoff",
+      "fromActorId": "member-cora",
+      "toActorId": "agent-handoff-scout",
+      "goal": "Keep support continuity while respecting restricted synthetic memories.",
+      "memoryIds": ["memory-customer-escalation", "memory-agent-handoff-protocol", "memory-docs-naming"],
+      "nextActions": [
+        "Retrieve support continuity context as a restricted-clearance actor.",
+        "List open questions and safe summary snippets.",
+        "Do not expose restricted details to external actors."
+      ]
+    }
+  ]
+}

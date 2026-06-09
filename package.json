@@ -1,0 +1,18 @@
+{
+  "name": "memory-store-public",
+  "version": "1.0.0",
+  "description": "Clean-room TypeScript demo of a shared context store for team agents.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "npm run build && node dist/cli.js demo",
+    "validate": "npm run build && node dist/validate.js",
+    "start": "node dist/cli.js demo"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "typescript": "^5.5.3"
+  }
+}
